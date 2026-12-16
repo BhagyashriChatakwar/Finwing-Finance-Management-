@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FINWING - Finance Management</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Our styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ========== SIDEBAR / NAVIGATION ========== -->
+    <aside class="sidebar">
+      <div class="logo">FIN<span>WING</span></div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="transactions">Transactions</button>
+        <button class="nav-btn" data-view="analysis">Analysis</button>
+      </nav>
+
+      <div class="sidebar-note">
+        Your data is saved in this browser only.
+      </div>
+    </aside>
+
+    <!-- ========== MAIN AREA ========== -->
+    <main class="main">
+      <header class="topbar">
+        <h1 id="pageTitle">Dashboard</h1>
+        <button class="btn btn-primary" id="addBtn">+ Add transaction</button>
+      </header>
+
+      <!-- ---------- 1. DASHBOARD ---------- -->
+      <section class="view active" id="view-dashboard">
+
+        <div class="cards">
+          <div class="card stat">
+            <p class="stat-label">Balance</p>
+            <p class="stat-value" id="balance">₹0</p>
+          </div>
+          <div class="card stat">
+            <p class="stat-label">Total income</p>
+            <p class="stat-value income" id="totalIncome">₹0</p>
+          </div>
+          <div class="card stat">
+            <p class="stat-label">Total expenses</p>
+            <p class="stat-value expense" id="totalExpense">₹0</p>
+          </div>
+          <div class="card stat">
+            <p class="stat-label">Savings rate</p>
+            <p class="stat-value" id="savingsRate">0%</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Recent transactions</h2>
+            <ul class="recent-list" id="recentList"></ul>
+          </div>
+
+          <div class="card">
+            <h2>Where your money goes</h2>
+            <div id="topCategories"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 2. TRANSACTIONS ---------- -->
+      <section class="view" id="view-transactions">
+
+        <div class="card">
+          <h2>New transaction</h2>
+          <form id="txnForm" class="form-grid">
+            <label>Type
+              <select id="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </label>
+
+            <label>Amount (₹)
+              <input type="number" id="amount" min="1" step="0.01" placeholder="e.g. 500" required />
+            </label>
+
+            <label>Category
+              <select id="category"></select>
+            </label>
+
+            <label>Date
+              <input type="date" id="date" required />
+            </label>
+
+            <label class="full">Note (optional)
+              <input type="text" id="note" maxlength="60" placeholder="e.g. Lunch with friends" />
+            </label>
+
+            <button type="submit" class="btn btn-primary full">Save transaction</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="history-head">
+            <h2>Transaction history</h2>
+            <div class="filters">
+              <input type="text" id="searchBox" placeholder="Search note..." />
+              <select id="filterType">
+                <option value="all">All types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+              <select id="filterCategory"></select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Details</th>
+                  <th>Category</th>
+                  <th class="right">Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="txnBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="emptyMsg">No transactions yet. Add your first one above.</p>
+
+          <div class="data-actions">
+            <button class="btn btn-light" id="sampleBtn">Load sample data</button>
+            <button class="btn btn-danger" id="clearBtn">Delete all</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 3. ANALYSIS ---------- -->
+      <section class="view" id="view-analysis">
+        <div class="card">
+          <h2>Income vs expense (last 6 months)</h2>
+          <div class="chart-box"><canvas id="monthChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <h2>Expenses by category</h2>
+          <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Chart.js library (for bar charts) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <!-- Our code -->
+  <script src="js/app.js"></script>
+</body>
+</html>

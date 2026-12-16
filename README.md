@@ -26,7 +26,7 @@ A simple finance management web app to track **income, expenses and savings** in
 ## Tech Stack
 
 | Part      | Technology                     |
-|-----------|--------------------------------|
+| --------- | ------------------------------ |
 | Structure | HTML5                          |
 | Styling   | CSS3 (Flexbox and Grid)        |
 | Logic     | JavaScript (vanilla, no build) |
@@ -56,7 +56,7 @@ Internet is needed once to load the font and Chart.js.
 Or clone from GitHub:
 
 ```bash
-git clone https://github.com/<your-username>/finwing.git
+git clone https://github.com/BhagyashriChatakwar/Finwing-Finance-Management-.git
 cd finwing
 ```
 
